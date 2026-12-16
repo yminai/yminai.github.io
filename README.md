@@ -1,121 +1,191 @@
-﻿# 김영민 | AI·LLM 엔지니어
+﻿# 김영민 | AI Engineer
 
-**동원산업 DT본부 AX팀** · 2021.12~현재  
-**단국대학교** · 응용통계학 석사 · 인공지능융합학과 박사과정
+**AI Agent · Agentic RAG · Applied AI · AX Transformation**
+
+**동원산업 DT본부 AX팀** | 2021.12 ~ 현재  
+**단국대학교** | 응용통계학 석사 · 인공지능융합학과 박사과정
 
 경력기술서 웹페이지: **https://yminai.github.io**
 
-동원그룹 지주사 DT 조직에서 **AI Agent와 Agentic RAG를 설계·개발**했습니다. 문서·ERP 검색, 업무 도구 호출, 응답 검증을 연결하는 서비스를 구현하고, 그룹사 AX 전환 컨설팅과 AI 개발 거버넌스 설계를 수행했습니다.
+동원그룹 지주사에서 **약 5년간** 제조·유통·건설·재무·영업 담당자들과 협업하며 **20건 이상의 AI 과제를 개발**했습니다. 현업 인터뷰로 업무의 판단 기준을 파악하고, AI 아키텍처 설계부터 모델·서비스 개발, 사내 시스템 연동, 배포와 운영까지 맡았습니다.
+
+현재는 **AI Agent와 Agentic RAG**로 사내 업무를 자동화하고, 계열사 AX 전환 컨설팅과 그룹 AI 성과관리·개발 거버넌스 구축을 담당하고 있습니다.
+
+박사과정에서는 텍스트와 3D 장면을 바탕으로 사람의 움직임을 생성하는 **Diffusion 모델**을 연구하고 있습니다. **국제학술지 논문 총 3편** 중 2편을 공저자로 게재했고, 참조 동작의 스타일과 장면 상호작용을 함께 평가한 **StyleHSI**를 제1저자로 **IEEE Access에 투고**했습니다.
+
+## 주요 성과 | Key Achievements
+
+| 분야 | 주요 성과 |
+| --- | --- |
+| Agentic RAG | 경영진단 Hub로 15개 사업장·12개 항목의 진단과 결과 통보를 자동화해 **연간 15,000시간 절감** |
+| AI Agent | 건설 견적 검색·산출·문서 생성을 자동화해 견적서 작성 시간 **약 2주 → 약 30분** |
+| AI 서비스 개발 | GEO Radar의 데이터 수집·분석부터 콘텐츠 생성 Agent, 대시보드, AWS 배포까지 **전 과정 직접 구축** |
+| AX Transformation | 그룹 **AI 직원 과제 약 120개 발굴에 기여**하고 8대 메가 프로세스 기반 성과관리 체계 구축 |
+| Vision AI | **산업용 비전검사 모델 개발 및 공장 적용**. YOLOv8 기반 객체 탐지와 세그멘테이션, 이상 탐지 모델 개발, 산업용 카메라·PLC 연동. Transformer 기반 DETR과 SAM 3 적용 검토 |
+| AI Research | **국제학술지 논문 3편** (공저자 게재 2편 · IEEE Access 제1저자 투고 1편). **StyleHSI**에서 3D 장면과의 상호작용을 유지하며 참조 동작의 스타일을 전이하는 Style Adapter 설계 (Diffusion 기반 Text-to-Motion Generation) |
+
+## 핵심 기술 | Technical Skills
+
+| Category | Technologies |
+| --- | --- |
+| **Languages** | Python, SQL, JavaScript |
+| **LLM & AI Agent** | LangGraph, LangChain, Azure OpenAI, OpenAI SDK, Dify |
+| **Agent Orchestration** | StateGraph, Tool Calling, Conditional Routing, Human-in-the-Loop, Checkpointing |
+| **Retrieval & RAG** | Agentic RAG, GraphRAG, Hybrid Search, BM25, RRF, Reranker, Query Rewriting |
+| **Knowledge Engineering** | Chunk-based Graph, Semantic Chunking, Metadata Filtering, Domain Dictionary |
+| **Evaluation** | RAGAS, LLM-as-a-Judge, Grounding, Citation Verification |
+| **Backend & Data** | FastAPI, PostgreSQL, pgvector, SQLAlchemy, pandas, PyArrow |
+| **Infrastructure** | AWS EC2, Docker, Nginx, GitLab CI/CD |
+| **Computer Vision** | PyTorch, YOLOv8, OpenCV, OCR, VLM |
+| **AI Research** | Transformer, Diffusion Models, Motion Generation, Style Transfer |
 
 ## 1. AI Agent·Agentic RAG 개발
 
-### 핵심 기술
+### 1-1. 경영진단 Hub | 사업장 진단 및 시정조치 자동화
 
-| 영역 | 기술과 적용 목적 |
+`2026` · AI 아키텍처 설계, 판정 엔진 및 AI Agent 개발
+
+> **15개 사업장·12개 진단 항목**의 판정과 결과 통보를 자동화하고 시정조치 등록을 시스템화해 **연간 15,000시간을 절감**했습니다.
+
+#### AI Agent Architecture
+
+- **판정과 설명의 역할 분리** — 사업장마다 동일한 기준으로 진단하도록 Databricks 판정 기준을 Python으로 이관했습니다. SAP·MES·POP 데이터로 위험도와 차이 금액을 산출하고, LLM은 판정 로그를 조회해 이유를 설명하도록 설계했습니다.
+- **질문별 도구 선택** — 점수 집계, 생산오더별 판정 근거 추적, 실행 결과 비교 함수를 Docstring 기반 `@tool`로 정의했습니다. LangGraph에서 `bind_tools`와 `ToolNode`를 연결해 질문에 맞는 도구를 호출하도록 구현했습니다.
+- **조회 범위와 승인 관리** — `InjectedState`로 화면에서 선택한 실행과 기준 버전을 전달하고 SQLite 체크포인트에 대화 상태를 저장했습니다. 기준 변경 시 `interrupt`로 실행을 멈추고 담당자 승인 후 적용했습니다.
+- **사업장 후속 조치** — 월별 리포트와 이상 내역을 담당자에게 메일로 보내고, 사업장 담당자가 시정조치 결과를 등록할 수 있도록 구현했습니다.
+
+#### Retrieval & GraphRAG
+
+- **사례 단위 청킹** — 한 이슈의 지적 사항과 개선 계획이 여러 슬라이드에 흩어져 있어 VLM으로 PPT 이미지와 원문을 함께 분석했습니다. 같은 이슈를 사례 단위로 묶고 원본 페이지를 연결해 **1,076건을 색인**했습니다.
+- **Dual Embedding** — 과거 사례의 현상·원인·금액과 재발 시 예상되는 진단 신호를 `text-embedding-3-large`로 각각 임베딩했습니다.
+- **Hybrid Search** — 한글 문자 2-gram 기반 BM25와 벡터 검색 결과를 RRF로 통합하고, 사업장·시기·리스크 영역을 기준으로 후보를 필터링했습니다.
+- **GraphRAG** — 공통 개체를 언급한 사례 청크끼리 연결한 **Chunk-based Graph**를 구축했습니다. 최초 검색에서 놓칠 수 있는 근거까지 검토하도록 이웃 청크를 검색 후보에 추가했습니다.
+
+#### Evaluation & Reliability
+
+- **근거 채점과 재검색** — 검증 단계를 빠짐없이 거치도록 LangGraph에 검색·채점·응답·검증 순서를 정의했습니다. 근거가 부족하면 검색어를 다시 작성하고 조건을 완화해 한 번 더 검색했습니다.
+- **검색·답변 평가** — RAGAS로 검색 결과의 관련도와 답변의 근거 충실도를 평가했습니다. 문장별 출처를 표시하고 근거와 일치하지 않는 문장만 수정하거나 제외했습니다.
+- **수치 정합성 검증** — Python 판정 결과를 Databricks Gold 정본과 건별로 대조했습니다. 답변에 포함된 수치는 코드로 원문이나 도구 실행 결과와 다시 대조했습니다.
+
+### 1-2. 건설 견적 AI Agent | 도메인 특화 Agentic RAG
+
+`2025~현재` · AI Agent 설계·개발, 후속 적산 자동화 PM
+
+> 공종별 과거 견적 선별부터 금액 계산과 Excel 생성까지 자동화해 **견적서 작성 시간을 약 2주에서 약 30분으로 단축**했습니다.
+
+#### Domain-specific Retrieval
+
+- **현장 용어 표준화** — 같은 공종을 ‘철근콘크리트공사’, ‘철콘’ 등으로 다르게 표기해 검색에서 누락되거나 잘못 연결되는 문제를 분석했습니다. 현장별 표현과 약칭을 수집해 **건설 공종 용어 사전**을 직접 구축했습니다.
+- **적용 가능한 내역 선별** — 공종 코드와 작업 유형으로 검색 범위를 좁히고, Hybrid Search로 찾은 후보를 Reranker로 재정렬했습니다. 규격·단위·작업 범위를 대조해 신규 견적에 사용할 내역을 선별했습니다.
+
+#### Agent Orchestration
+
+- **공종별 상태 관리** — LangGraph `StateGraph`에 공종별 검색 조건, 후보 내역, 검증 결과와 계산 결과를 저장해 각 단계에서 다음 작업을 결정했습니다.
+- **계산 도구 연동** — 기존 견적 산출 기준을 일관되게 적용하기 위해 Python 계산 모듈을 Docstring 기반 호출 도구로 등록하고, 계산 결과를 Excel 견적서로 출력했습니다.
+
+#### Project Management
+
+- 후속 적산 자동화 PM을 맡아 현업 요구사항을 구체화하고 외부 개발사와 구현 범위를 조율했습니다. 시스템 설계와 기술 검토를 담당했습니다.
+
+### 1-3. 동원GPT | Enterprise RAG 및 GraphRAG
+
+`2024~2025` · RAG 파이프라인 개발, 검색 아키텍처 설계, ERP·SAP 연계 PoC
+
+> 계열사 임직원이 자연어로 사내 문서를 검색하고 답변의 근거를 확인할 수 있는 질의응답 서비스를 개발했습니다.
+
+#### Enterprise RAG
+
+- **검색 파이프라인** — 업무 용어의 정확한 일치와 표현이 다른 유사 문서를 함께 찾기 위해 키워드 검색과 벡터 기반 Semantic Search를 결합했습니다. Reranker로 질문과 후보 문서를 다시 비교해 순위를 조정했습니다.
+- **업무시스템 연계** — ERP·SAP 연계 PoC를 통해 업무 데이터와 사내 문서를 함께 조회하는 방식을 검증했습니다.
+
+#### GraphRAG
+
+- **청크 간 관계 설계** — 한 질문에 필요한 근거가 여러 문서에 흩어진 경우를 다루기 위해 원문 청크를 노드로 정의하고, 같은 개체를 언급하는 청크끼리 연결하는 **Chunk-based Graph**를 설계했습니다.
+- **검색 후보 확장 및 검증** — 초기 검색 결과에서 이웃 청크를 탐색해 후보를 확장하고, 질문에 필요한 근거를 함께 찾을 수 있는지 동원GPT 등 사내 데이터로 검증했습니다.
+
+### 1-4. GEO Radar | 생성형 AI 검색 분석 및 콘텐츠 생성 Agent
+
+`2026` · 그룹 GEO 프로젝트 리딩, 서비스 설계·개발·운영
+
+> 생성형 AI 검색 데이터 수집부터 분석, 콘텐츠 생성 Agent, 대시보드, AWS 배포까지 **서비스 전 과정을 직접 설계하고 구축**했습니다.
+
+| 기술 영역 | 직접 구현한 내용 |
 | --- | --- |
-| Agent 실행 제어 | **Python, LangGraph, LangChain, OpenAI Python SDK, Azure OpenAI**로 도구 호출, 상태 전달, 조건 분기, 재시도, 담당자 승인 구현 |
-| 검색·후보 선별 | **BM25, 벡터 검색, PostgreSQL·pgvector, RRF, Reranker, 도메인 용어 사전**으로 후보를 검색하고 질문과의 관련성을 재평가 |
-| 근거·응답 검증 | **LLM-as-a-Judge, Python 검증 로직**으로 근거를 채점하고, 부족하면 재검색하며, 답변의 수치와 출처를 대조 |
-| 서비스·배포 | **FastAPI, SQLAlchemy, Docker, Nginx, GitLab CI/CD**로 API와 운영 환경 구성. **SSE, OIDC**로 진행 상태 전달과 사내 인증 연동 |
+| **Data Acquisition** | OpenAI Responses API, SerpAPI, Perplexity API로 ChatGPT·Google AI 검색·Perplexity의 답변과 인용 출처를 정기 수집. 채널별 추이를 비교할 수 있도록 측정 모델과 판정 모델을 분리 |
+| **Consumer Intelligence** | 네이버 데이터랩의 키워드별 검색량 추이로 소비자 관심 주제를 파악하고 콘텐츠 기획에 사용할 질문 후보 발굴 |
+| **LLM Evaluation** | Python과 OpenAI SDK로 수집·판정 절차를 제어. 문자열 매칭으로 판단하기 어려운 브랜드 언급과 인용은 LLM-as-a-Judge로 판정 |
+| **Content Agent** | LangGraph로 콘텐츠 기획·초안 생성·검수 흐름을 구성. LLM이 검색 수요와 콘텐츠 가이드라인을 반영해 초안을 작성하고 담당자가 직접 편집·검토할 수 있도록 구현 |
+| **Backend** | FastAPI로 API를 구현하고 PostgreSQL의 JSONB에 판정 결과와 이력을 저장. 동일한 응답의 재판정을 줄이기 위해 캐시 적용 |
+| **Infrastructure** | AWS EC2와 Nginx로 운영 환경을 구성하고 GitLab CI/CD로 배포. systemd 타이머로 매일 자동 측정 |
 
-### 1-1. 경영진단 Hub | Tool Calling Agent 및 Agentic RAG
+### 1-5. 웹 리서치·Document AI·현업 업무 Agent
 
-`2026` · 판정 엔진, Agent, 검색 워크플로 설계·개발
-
-> 데이터 기반 진단 결과를 조회·설명하고 과거 사례에서 근거를 찾는 서비스입니다.
-
-- **판정 재현성** — Databricks 판정 기준을 Python 엔진으로 이관하고, 결과를 Gold 정본과 건 단위로 대조했습니다.
-- **Tool Calling과 실행 제어** — 점수 집계·판정 근거 추적·실행 결과 비교 함수를 Docstring 기반 `@tool`로 정의하고 `bind_tools`와 `ToolNode`로 연결했습니다. `InjectedState`로 조회 대상과 기준 버전을 전달하고, `interrupt`로 기준 변경 시 담당자 승인을 받도록 했습니다.
-- **문서 구조화와 검색** — VLM으로 PPT 이미지와 원문을 분석해 여러 페이지에 흩어진 동일 이슈를 묶고, 출처가 있는 **사례 1,076건**을 색인했습니다. `text-embedding-3-large`로 사례 내용과 재발 신호를 각각 임베딩하고, **BM25와 벡터 검색 결과를 RRF로 통합**했습니다.
-- **근거와 답변 검증** — LangGraph에서 근거 채점, 조건부 재검색, 문장별 출처 인용을 구성했습니다. 답변의 수치는 Python으로 출처나 도구 결과와 대조하고, 검증에 실패한 문장만 수정하거나 제외했습니다.
-- **적용 규모** — **15개 사업장·12개 진단 항목**, 연간 **15,000시간 절감**.
-
-### 1-2. 건설 견적 AI Agent | 도메인 검색 및 계산 도구 연동
-
-`2025~현재` · Agentic RAG 직접 설계·개발, 후속 적산 자동화 PM
-
-> 신규 견적의 공종에 적용할 수 있는 과거 내역을 찾아 계산하고 Excel로 출력하는 서비스입니다.
-
-- **공종 이름이 달라도 후보를 검색** — ‘철근콘크리트공사’, ‘철콘’ 등 현장별 명칭과 약칭을 모아 **공종 용어 사전**을 구축하고, Hybrid Search로 키워드와 의미 기반 후보를 확보했습니다.
-- **신규 내역에 맞는 후보 선별** — **Reranker**로 1차 검색 결과를 신규 견적의 공종별 내역과 다시 비교해 관련도가 높은 후보를 선별했습니다.
-- **검색 결과를 견적서로 변환** — 기존 Python 계산 모듈을 Docstring 기반 호출 도구로 등록하고, LangGraph로 **검색 → 재정렬·선별 → 계산 → Excel 생성**을 연결했습니다.
-- **성과 및 후속 역할** — 견적서 작성 시간을 **약 2주에서 약 30분으로 단축**했습니다. 후속 적산 자동화에서는 PM으로 요구사항 분석, 설계 및 기술 지원을 수행했습니다.
-
-### 1-3. 동원GPT | Hybrid Search 및 GraphRAG
-
-`2024~2025` · RAG 개발, ERP·SAP 연계 PoC, GraphRAG 설계·검증
-
-> 계열사 사내 문서와 ERP·SAP 데이터를 활용하는 지식검색 서비스입니다.
-
-- **검색 파이프라인** — 문서와 업무시스템 데이터를 질의응답에 활용할 수 있도록 연계 PoC를 수행했습니다. 키워드·벡터 검색으로 후보를 확보하고, Reranker로 질문과의 관련성을 다시 평가하는 구조를 설계했습니다.
-- **GraphRAG** — 장문에 흩어진 근거의 관계를 검색에 반영하기 위해, SBERT 임베딩의 코사인 유사도로 청크를 연결했습니다. 대조 학습을 적용한 **GCN**으로 이웃 청크의 정보를 반영하고, 동원GPT 등 사내 데이터를 바탕으로 검색 방식을 실험·검증했습니다.
-
-### 1-4. GEO Radar | 생성형 AI 검색 측정 및 콘텐츠 편집 Agent
-
-`2026` · 그룹 GEO 프로젝트 리딩 및 서비스 직접 개발
-
-> 생성형 AI 검색의 브랜드 언급·인용을 정기적으로 측정하고 콘텐츠 개선에 활용하는 서비스입니다.
-
-- **수집과 판정 재현성** — SerpAPI, OpenAI Responses API 웹 검색, Perplexity API로 검색 결과를 수집하고, 측정 대상 프로필과 판정 모델을 분리했습니다.
-- **Python 오케스트레이션** — OpenAI SDK 기반 응답 판정, PostgreSQL·JSONB 판정 캐시, **Router → Planner → Editor → Guard** 편집 흐름을 구현했습니다.
-- **성과** — 브랜드 포함 자사 인용률을 **8.93%에서 26.79%로 개선**했습니다.
-
-### 1-5. 추가 개발 Agent | 웹 리서치·OCR·현업 업무 지원
-
-| 과제 | 기술 및 구현 범위 |
+| Agent | 직접 개발한 내용 |
 | --- | --- |
-| **웹 리서치 Agent** | 웹에서 주제별 정보를 검색·수집하고, 여러 출처의 내용을 취합해 조사 결과로 정리하는 흐름 구현 |
-| **OCR Agent / 그룹 공통 Document AI** | 이미지 전처리, OCR, 후처리를 하나의 파이프라인으로 구성하고 **FastAPI·Docker** 기반 공통 API로 배포 |
-| **현업 업무 Agent** | **Dify** 기반 업무 워크플로와 경영조정실 성과관리 AI Agent 개발·배포 |
+| **웹 리서치 Agent** | 조사 주제에 맞춰 여러 웹 출처를 검색하고, 핵심 정보와 출처를 취합해 조사 결과로 정리 |
+| **OCR Agent** | 이미지 전처리, OCR, 후처리 파이프라인을 FastAPI·Docker 기반 공통 API로 배포해 계열사 업무시스템에서 재사용하도록 구현 |
+| **현업 업무 Agent** | Dify 기반 업무 Agent와 경영조정실 성과관리 AI Agent를 개발하고 현업에 배포 |
 
-## 2. 그룹사 AX 전환 컨설팅·성과관리·거버넌스
+## 2. 그룹 AX 전환 | Enterprise AX Transformation
 
-### 2-1. 그룹사 AX 전환 컨설팅 | AI직원 과제 발굴
+### 2-1. 그룹사 AX 전환 컨설팅
 
-`2026` · 동원그룹 지주사 DT본부 AX팀 · 계열사 AX 전환 컨설팅
+`2026` · 계열사 업무 분석 및 AI 과제 발굴
 
-- **업무 진단 및 과제 정의** — 계열사 현업 인터뷰와 프로세스 분석을 통해 반복 업무와 병목을 파악했습니다. 데이터 확보 여부, 업무시스템 연계 가능성, 기대 절감시간을 검토해 AI 적용 범위와 우선순위를 정했습니다.
-- **업무를 Agent 과제로 구체화** — 그룹 8대 메가 프로세스를 기준으로 업무를 **Lv.2 Agent Process** 단위로 나누고, AI직원별 담당 업무와 적용 범위를 정의했습니다.
-- **그룹 성과** — 2026년 그룹 차원의 AX 전환 활동으로 **AI직원 과제 약 120개를 발굴**했습니다. 1기 AI직원은 **6개 계열사에 배치**됐으며, 직접 개발한 건설 견적 AI Agent가 도입 사례로 소개됐습니다. [매일경제 보도, 2026.06.21](https://www.mk.co.kr/news/it/12079141)
+> 계열사 현업과 AI 적용 범위와 우선순위를 정해 **그룹 AI 직원 과제 약 120개 발굴에 기여**했습니다.
 
-### 2-2. AI직원 성과관리 | 업무 단위 성과 측정 체계 설계
+- **업무 분석** — 제조·유통·건설·재무·영업 담당자를 인터뷰해 반복 작업과 병목을 찾고, 업무별 입력 자료와 판단 기준을 정리했습니다.
+- **타당성 검토** — 필요한 데이터 확보 가능성, 기존 시스템 연계 방식, 예상 절감시간을 검토하고 현업과 적용 범위를 조율했습니다.
+- **그룹 적용** — 그룹이 **6개 계열사에 배치한 1기 AI 직원** 중 제가 개발한 건설 견적 AI Agent가 대표 사례로 소개됐습니다. [매일경제 보도, 2026.06.21](https://www.mk.co.kr/news/it/12079141)
 
-`2026` · 그룹 공통 성과관리 기준 수립
+### 2-2. AI Agent 성과관리 체계 구축
 
-- **8대 메가 프로세스 기반 성과관리** — 재무, 영업·마케팅, 유통·물류, 생산·품질, R&D, 경영지원, 전략기획, IT를 기준으로 계열사별 AI직원 과제를 점검할 수 있도록 성과관리 체계를 설계했습니다.
-- **Agent별 성과 측정 기준 정의** — AI직원의 담당 업무와 적용 범위에 맞춰 **연간 절감시간 등 성과 지표**를 정의했습니다. 계열사 과제의 진행 현황 점검과 도입 효과 평가에 활용할 수 있도록 기준을 마련했습니다.
+`2026` · 그룹 업무 분류 및 성과 측정 기준 설계
 
-### 2-3. 그룹 AI 개발 거버넌스 | 바이브코딩·LLM Gateway·Data Harness
+- **8대 메가 프로세스** — 재무, 영업·마케팅, 유통·물류, 생산·품질, R&D, 경영지원, 전략기획, IT로 그룹 업무를 분류하고 AI Agent가 맡을 수 있는 세부 업무 단위(Lv.2 Agent Process)로 구체화했습니다.
+- **성과 측정** — 계열사별 과제를 같은 기준으로 점검할 수 있도록 Agent의 역할, 수행 업무, 적용 범위와 연간 절감시간 등 성과 지표를 정의했습니다.
 
-`2026` · Coding Agent 도입 기준 및 사내 모델·데이터 연계 표준 설계
+### 2-3. AI 개발 거버넌스 및 공통 플랫폼 설계
 
-- **Claude Code·AWS Kiro** — 그룹 공통 개발 지침과 재사용 가능한 LLM Skill을 설계하고, GitLab·AWS 환경에 생성 코드 검토와 보안 점검을 연결했습니다.
-- **LLM Gateway** — DA Studio 업무 Agent가 동원GPT 모델을 표준 API로 호출하는 구조를 설계했습니다. 프롬프트·컨텍스트·출력 규격, 라우팅·캐싱, 권한·감사 로그·개인정보 필터링, 비용·사용량·품질 관리 기준을 정의했습니다.
-- **Data Harness** — SAP Zero Copy 연계와 DAP 데이터 카탈로그를 바탕으로 계열사 업무 Agent가 사내 데이터를 탐색하고 활용하는 연계 구조를 설계했습니다.
+`2026` · 바이브코딩 도입 기준 수립, LLM 및 사내 데이터 연계 표준 설계
+
+- **Claude Code·AWS Kiro** — 그룹 공통 개발 지침과 재사용 가능한 LLM Skill을 설계하고, GitLab·AWS 개발 환경에 자동 코드 리뷰와 보안 점검 절차를 연결했습니다.
+- **LLM Gateway** — DA Studio의 업무 Agent가 동원GPT 모델을 표준 API로 호출하도록 설계했습니다. 프롬프트·컨텍스트·출력 규격을 정하고 모델 라우팅, 캐싱, 접근 권한, 감사 로그, 개인정보 필터링, 사용량·비용 집계와 품질 평가 기준을 정의했습니다.
+- **Data Harness** — 계열사 담당자와 Agent가 필요한 사내 데이터를 찾아 활용하도록 SAP Zero Copy 연계와 DAP 데이터 카탈로그를 활용하는 구조를 설계했습니다.
 
 ## 3. 수요예측·Vision AI
 
-### 식자재 수요예측
+### 3-1. 식자재 수요예측
 
-- 식자재 수요예측의 현업 적용 범위를 **약 2,500개에서 11,000개 품목으로 확대**했습니다.
+식자재 수요예측 모델을 적용하는 품목을 **약 2,500개에서 11,000개로 확대**했습니다.
 
-### 참치 등급판정 및 제조 비전검사
+### 3-2. 산업용 비전검사 모델 개발 및 공장 적용
 
-- **참치 등급판정** — 이미지 기반 모델 정확도를 **약 80%에서 95%로 개선**했습니다.
-- **제조 비전검사** — PyTorch·YOLOv8·OpenCV 기반 객체 탐지, 세그멘테이션, 이상 탐지 모델을 개발했습니다. 산업용 카메라·라인스캔·조명·렌즈 구성부터 PLC I/O 연동까지 수행해 촬영, 추론, 검사 결과 출력을 현장에 적용했습니다.
-- **관련 기술** — Transformer 기반 Detection, SAM 3, Vision-Language Model(VLM). VLM은 경영진단 PPT의 슬라이드 이미지와 원문을 통합 분석하는 데 적용했습니다.
+- **모델 개발** — PyTorch·YOLOv8·OpenCV로 제조 현장의 객체 탐지, 세그멘테이션, 이상 탐지 모델을 개발했습니다. Transformer 기반 객체 탐지 모델 DETR과 SAM 3의 적용 가능성도 검토했습니다.
+- **설비 연동** — 산업용 카메라와 라인스캔 카메라, 조명, 렌즈를 구성했습니다. PLC I/O를 연동해 촬영부터 AI 추론과 검사 결과 전송까지 현장에 적용했습니다.
+- **품질 판정** — 이미지 기반 참치 등급판정 모델의 **정확도를 약 80%에서 95%로 개선**했습니다.
 
-## 4. 박사과정 연구 및 논문
+## 4. 박사과정 연구 및 논문 | AI Research & Publications
 
-### StyleHSI | Scene-Aware Text-to-Motion Generation
+**단국대학교 인공지능융합학과 박사과정**
 
-**StyleHSI: Motion Style Transfer for Human-Scene Interaction Motion Generation** · **제1저자 · IEEE Access 투고 원고**
+**Research Interests** · Generative AI, Diffusion Models, Human-Scene Interaction, Motion Generation, GraphRAG
 
-> 텍스트 조건에 따라 3D 실내 장면과 상호작용하는 동작을 생성하고, 참조 모션의 자세·속도·리듬을 전이하는 연구입니다.
+### 4-1. StyleHSI | Scene-Aware Text-to-Motion Generation
 
-- **모델 설계** — 사전학습된 AffordMotion Diffusion 백본을 동결하고 각 Transformer 층에 Style Adapter를 설계했습니다. Motion-only Attention Mask와 prior-preservation loss를 적용하고, 스타일 추출기와 어댑터 등 **추가 모듈 7.85M 파라미터**를 학습했습니다.
-- **검증 결과** — HUMANISE·PerMo 평가에서 **스타일 인식 정확도 62.1%**를 기록했습니다. 텍스트로 스타일을 지정한 비교 모델 중 최고치는 **29.2%**였으며, 장면 접촉 점수는 **0.957**, 비충돌 점수는 **0.997**이었습니다.
+**StyleHSI: Motion Style Transfer for Human-Scene Interaction Motion Generation**  
+제1저자 · **IEEE Access 투고**
 
-### 게재 논문
+> 텍스트 지시에 맞춰 사람이 3D 장면과 상호작용하는 동작을 생성하면서, 참조 모션의 자세·속도·리듬을 전이하는 방법을 연구했습니다.
 
-- **SCI급 국제학술지 논문 2편 게재** — *Frontiers in Pharmacology*, *Applied Sciences*
+- **연구 문제 및 실험 설계** — 선행연구를 분석하고 참조 스타일을 얼마나 잘 재현하는지, 장면 접촉과 충돌 회피가 함께 유지되는지 각각 측정하도록 비교 실험을 설계했습니다.
+- **모델 설계 및 학습** — 사전학습한 AffordMotion Diffusion 백본을 동결하고 각 Transformer 층에 Style Adapter를 설계했습니다. Motion-only Attention Mask와 prior-preservation loss를 적용해 스타일 추출기와 어댑터 등 **추가 모듈 7.85M 파라미터**를 학습했습니다.
+- **정량 평가** — HUMANISE·PerMo에서 측정한 스타일 인식 정확도는 참조 모션을 입력한 StyleHSI가 **62.1%**, 텍스트로 스타일을 지정한 비교 모델이 최고 **29.2%**로 나타났습니다. StyleHSI의 장면 접촉 점수는 **0.957**, 비충돌 점수는 **0.997**이었습니다.
+
+### 4-2. 국제학술지 논문 총 3편 | 게재 2편 · 투고 1편
+
+| 학술지 | 저자 역할 | 상태 |
+| --- | --- | --- |
+| **IEEE Access** | 제1저자 · StyleHSI | 투고 |
+| **Frontiers in Pharmacology** | 공저자 | 게재 |
+| **Applied Sciences** | 공저자 | 게재 |
