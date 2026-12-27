@@ -19,7 +19,7 @@
 | --- | --- |
 | Agentic RAG | 경영진단 Hub로 15개 사업장·12개 항목의 진단과 결과 통보를 자동화해 **연간 15,000시간 절감** |
 | AI Agent | 건설 견적 검색·산출·문서 생성을 자동화해 견적서 작성 시간 **약 2주 → 약 30분** |
-| AI 서비스 개발 | GEO Radar의 데이터 수집·분석부터 콘텐츠 생성 Agent, 대시보드, AWS 배포까지 **전 과정 직접 구축** |
+| AI 서비스 개발 | Tech Track Leader로 GEO Radar의 데이터 수집·LLM 분석, 대시보드, AWS 배포까지 **전 과정 직접 구축** |
 | AX Transformation | 그룹 **AI 직원 과제 약 120개 발굴에 기여**하고 8대 메가 프로세스 기반 성과관리 체계 구축 |
 | Vision AI | **산업용 비전검사 모델 개발 및 공장 적용**. YOLOv8 기반 객체 탐지와 세그멘테이션, 이상 탐지 모델 개발, 산업용 카메라·PLC 연동. Transformer 기반 DETR과 SAM 3 적용 검토 |
 | AI Research | **국제학술지 논문 3편** (공저자 게재 2편 · IEEE Access 제1저자 투고 1편). **StyleHSI**에서 3D 장면과의 상호작용을 유지하며 참조 동작의 스타일을 전이하는 Style Adapter 설계 (Diffusion 기반 Text-to-Motion Generation) |
@@ -103,20 +103,28 @@
 - **청크 간 관계 설계** — 한 질문에 필요한 근거가 여러 문서에 흩어진 경우를 다루기 위해 원문 청크를 노드로 정의하고, 같은 개체를 언급하는 청크끼리 연결하는 **Chunk-based Graph**를 설계했습니다.
 - **검색 후보 확장 및 검증** — 초기 검색 결과에서 이웃 청크를 탐색해 후보를 확장하고, 질문에 필요한 근거를 함께 찾을 수 있는지 동원GPT 등 사내 데이터로 검증했습니다.
 
-### 1-4. GEO Radar | 생성형 AI 검색 분석 및 콘텐츠 생성 Agent
+### 1-4. GEO Radar | 생성형 AI 검색 분석 시스템 및 웹사이트 GEO 최적화
 
-`2026` · 그룹 GEO 프로젝트 리딩, 서비스 설계·개발·운영
+`2026` · Tech Track Leader, 그룹 GEO 프로젝트 리딩, 시스템 설계·개발·운영
 
-> 생성형 AI 검색 데이터 수집부터 분석, 콘텐츠 생성 Agent, 대시보드, AWS 배포까지 **서비스 전 과정을 직접 설계하고 구축**했습니다.
+> 생성형 AI 검색에서 동원 브랜드의 노출과 인용을 측정하는 시스템을 **직접 설계·개발**하고, 측정에 그치지 않고 **그룹 웹사이트의 기술 개선**까지 이끌었습니다.
 
 | 기술 영역 | 직접 구현한 내용 |
 | --- | --- |
-| **Data Acquisition** | OpenAI Responses API, SerpAPI, Perplexity API로 ChatGPT·Google AI 검색·Perplexity의 답변과 인용 출처를 정기 수집. 채널별 추이를 비교할 수 있도록 측정 모델과 판정 모델을 분리 |
+| **Data Acquisition** | 브랜드·제품·산업별 질문 세트를 구성하고 OpenAI Web Search, SerpAPI, Perplexity API로 ChatGPT·Gemini·Google AI 검색·Perplexity의 답변과 인용 출처를 매일 자동 수집. 채널별 추이를 비교할 수 있도록 측정 모델과 판정 모델을 분리 |
 | **Consumer Intelligence** | 네이버 데이터랩의 키워드별 검색량 추이로 소비자 관심 주제를 파악하고 콘텐츠 기획에 사용할 질문 후보 발굴 |
-| **LLM Evaluation** | Python과 OpenAI SDK로 수집·판정 절차를 제어. 문자열 매칭으로 판단하기 어려운 브랜드 언급과 인용은 LLM-as-a-Judge로 판정 |
+| **LLM Evaluation** | Python과 Azure OpenAI·OpenAI SDK로 수집·판정 절차를 제어. 문자열 매칭으로 판단하기 어려운 브랜드 언급과 인용은 LLM-as-a-Judge로 판정 |
+| **GEO Metrics** | Query Coverage(질문별 결과 확보 범위), Answer Inclusion Rate(AI 답변 내 브랜드 포함률), Share of Citation(출처 인용 점유율), Prompt Penetration Rate(프롬프트별 브랜드 노출률) 정의 |
 | **Content Agent** | LangGraph로 콘텐츠 기획·초안 생성·검수 흐름을 구성. LLM이 검색 수요와 콘텐츠 가이드라인을 반영해 초안을 작성하고 담당자가 직접 편집·검토할 수 있도록 구현 |
 | **Backend** | FastAPI로 API를 구현하고 PostgreSQL의 JSONB에 판정 결과와 이력을 저장. 동일한 응답의 재판정을 줄이기 위해 캐시 적용 |
-| **Infrastructure** | AWS EC2와 Nginx로 운영 환경을 구성하고 GitLab CI/CD로 배포. systemd 타이머로 매일 자동 측정 |
+| **Dashboard** | Vue 3와 ApexCharts로 브랜드별·채널별·기간별 노출 및 인용 성과 시각화 |
+| **Infrastructure** | AWS EC2와 Nginx로 운영 환경을 구성하고 GitLab CI/CD로 배포 |
+
+#### 웹사이트 GEO 최적화 및 성과
+
+- **크롤링 환경 정비** — AI 검색엔진이 그룹 홈페이지 구조를 파악하도록 약 1,753개 URL의 XML Sitemap을 구축하고 robots.txt와 연계했습니다. AI 크롤러 10종의 접근과 정상 응답을 검증했습니다.
+- **기업 정보 구조화** — Organization·WebSite JSON-LD, 301 Redirect, hreflang을 적용하고 미디어 영역에 매거진룸을 신설해 콘텐츠 구조를 개선했습니다.
+- **성과 측정** — 그룹 홈페이지 오픈 후 GEO Radar로 노출과 인용을 추적해, 동원F&B 매거진 콘텐츠 인용이 **전주 대비 12회에서 27회로 증가**한 것을 확인했습니다.
 
 ### 1-5. 웹 리서치·Document AI·현업 업무 Agent
 

@@ -158,7 +158,7 @@ td:first-child,th:first-child{width:26%;font-weight:650}
 <td><a href="#estimate">AI Agent</a></td><td>건설 견적 검색·산출·문서 생성을 자동화해 견적서 작성 시간 <strong>약 2주 → 약 30분</strong></td>
 </tr>
 <tr class="odd">
-<td><a href="#geo">AI 서비스 개발</a></td><td>GEO Radar의 데이터 수집·분석부터 콘텐츠 생성 Agent, 대시보드, AWS 배포까지 <strong>전 과정 직접 구축</strong></td>
+<td><a href="#geo">AI 서비스 개발</a></td><td>Tech Track Leader로 GEO Radar의 데이터 수집·LLM 분석, 대시보드, AWS 배포까지 <strong>전 과정 직접 구축</strong></td>
 </tr>
 <tr class="even">
 <td><a href="#consulting">AX Transformation</a></td><td>그룹 <strong>AI 직원 과제 약 120개 발굴에 기여</strong>하고 8대 메가 프로세스 기반 성과관리 체계 구축</td>
@@ -309,10 +309,10 @@ td:first-child,th:first-child{width:26%;font-weight:650}
 </section>
 </section>
 <section id="geo" class="level3">
-<h3>1-4. GEO Radar | 생성형 AI 검색 분석 및 콘텐츠 생성 Agent</h3>
-<p><code>2026</code> · 그룹 GEO 프로젝트 리딩, 서비스 설계·개발·운영</p>
+<h3>1-4. GEO Radar | 생성형 AI 검색 분석 시스템 및 웹사이트 GEO 최적화</h3>
+<p><code>2026</code> · Tech Track Leader, 그룹 GEO 프로젝트 리딩, 시스템 설계·개발·운영</p>
 <blockquote>
-<p>생성형 AI 검색 데이터 수집부터 분석, 콘텐츠 생성 Agent, 대시보드, AWS 배포까지 <strong>서비스 전 과정을 직접 설계하고 구축</strong>했습니다.</p>
+<p>생성형 AI 검색에서 동원 브랜드의 노출과 인용을 측정하는 시스템을 <strong>직접 설계·개발</strong>하고, 측정에 그치지 않고 <strong>그룹 웹사이트의 기술 개선</strong>까지 이끌었습니다.</p>
 </blockquote>
 <table>
 <thead>
@@ -324,7 +324,7 @@ td:first-child,th:first-child{width:26%;font-weight:650}
 <tbody>
 <tr class="odd">
 <td><strong>Data Acquisition</strong></td>
-<td>OpenAI Responses API, SerpAPI, Perplexity API로 ChatGPT·Google AI 검색·Perplexity의 답변과 인용 출처를 정기 수집. 채널별 추이를 비교할 수 있도록 측정 모델과 판정 모델을 분리</td>
+<td>브랜드·제품·산업별 질문 세트를 구성하고 OpenAI Web Search, SerpAPI, Perplexity API로 ChatGPT·Gemini·Google AI 검색·Perplexity의 답변과 인용 출처를 매일 자동 수집. 채널별 추이를 비교할 수 있도록 측정 모델과 판정 모델을 분리</td>
 </tr>
 <tr class="even">
 <td><strong>Consumer Intelligence</strong></td>
@@ -332,22 +332,38 @@ td:first-child,th:first-child{width:26%;font-weight:650}
 </tr>
 <tr class="odd">
 <td><strong>LLM Evaluation</strong></td>
-<td>Python과 OpenAI SDK로 수집·판정 절차를 제어. 문자열 매칭으로 판단하기 어려운 브랜드 언급과 인용은 LLM-as-a-Judge로 판정</td>
+<td>Python과 Azure OpenAI·OpenAI SDK로 수집·판정 절차를 제어. 문자열 매칭으로 판단하기 어려운 브랜드 언급과 인용은 LLM-as-a-Judge로 판정</td>
 </tr>
 <tr class="even">
+<td><strong>GEO Metrics</strong></td>
+<td>Query Coverage(질문별 결과 확보 범위), Answer Inclusion Rate(AI 답변 내 브랜드 포함률), Share of Citation(출처 인용 점유율), Prompt Penetration Rate(프롬프트별 브랜드 노출률) 정의</td>
+</tr>
+<tr class="odd">
 <td><strong>Content Agent</strong></td>
 <td>LangGraph로 콘텐츠 기획·초안 생성·검수 흐름을 구성. LLM이 검색 수요와 콘텐츠 가이드라인을 반영해 초안을 작성하고 담당자가 직접 편집·검토할 수 있도록 구현</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Backend</strong></td>
 <td>FastAPI로 API를 구현하고 PostgreSQL의 JSONB에 판정 결과와 이력을 저장. 동일한 응답의 재판정을 줄이기 위해 캐시 적용</td>
 </tr>
+<tr class="odd">
+<td><strong>Dashboard</strong></td>
+<td>Vue 3와 ApexCharts로 브랜드별·채널별·기간별 노출 및 인용 성과 시각화</td>
+</tr>
 <tr class="even">
 <td><strong>Infrastructure</strong></td>
-<td>AWS EC2와 Nginx로 운영 환경을 구성하고 GitLab CI/CD로 배포. systemd 타이머로 매일 자동 측정</td>
+<td>AWS EC2와 Nginx로 운영 환경을 구성하고 GitLab CI/CD로 배포</td>
 </tr>
 </tbody>
 </table>
+<section id="geo-web" class="level4">
+<h4>웹사이트 GEO 최적화 및 성과</h4>
+<ul>
+<li><strong>크롤링 환경 정비</strong> — AI 검색엔진이 그룹 홈페이지 구조를 파악하도록 약 1,753개 URL의 XML Sitemap을 구축하고 robots.txt와 연계했습니다. AI 크롤러 10종의 접근과 정상 응답을 검증했습니다.</li>
+<li><strong>기업 정보 구조화</strong> — Organization·WebSite JSON-LD, 301 Redirect, hreflang을 적용하고 미디어 영역에 매거진룸을 신설해 콘텐츠 구조를 개선했습니다.</li>
+<li><strong>성과 측정</strong> — 그룹 홈페이지 오픈 후 GEO Radar로 노출과 인용을 추적해, 동원F&amp;B 매거진 콘텐츠 인용이 <strong>전주 대비 12회에서 27회로 증가</strong>한 것을 확인했습니다.</li>
+</ul>
+</section>
 </section>
 <section id="other-agents" class="level3">
 <h3>1-5. 웹 리서치·Document AI·현업 업무 Agent</h3>
