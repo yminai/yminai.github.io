@@ -117,7 +117,6 @@
 | **GEO Metrics** | Query Coverage(질문별 결과 확보 범위), Answer Inclusion Rate(AI 답변 내 브랜드 포함률), Share of Citation(출처 인용 점유율), Prompt Penetration Rate(프롬프트별 브랜드 노출률) 정의 |
 | **Content Agent** | LangGraph로 콘텐츠 기획·초안 생성·검수 흐름을 구성. LLM이 검색 수요와 콘텐츠 가이드라인을 반영해 초안을 작성하고 담당자가 직접 편집·검토할 수 있도록 구현 |
 | **Backend** | FastAPI로 API를 구현하고 PostgreSQL의 JSONB에 판정 결과와 이력을 저장. 동일한 응답의 재판정을 줄이기 위해 캐시 적용 |
-| **Dashboard** | Vue 3와 ApexCharts로 브랜드별·채널별·기간별 노출 및 인용 성과 시각화 |
 | **Infrastructure** | AWS EC2와 Nginx로 운영 환경을 구성하고 GitLab CI/CD로 배포 |
 
 #### 웹사이트 GEO 최적화 및 성과
