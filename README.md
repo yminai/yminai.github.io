@@ -11,7 +11,7 @@
 
 현재는 **AI Agent와 Agentic RAG**로 사내 업무를 자동화하고, 계열사 AX 전환 컨설팅과 그룹 AI 성과관리·개발 거버넌스 구축을 담당하고 있습니다.
 
-박사과정에서는 텍스트와 3D 장면을 바탕으로 사람의 움직임을 생성하는 **Diffusion 모델**을 연구하고 있습니다. **국제학술지 논문 총 3편** 중 2편을 공저자로 게재했고, 참조 동작의 스타일과 장면 상호작용을 함께 평가한 **StyleHSI**를 제1저자로 **IEEE Access에 투고**했습니다.
+박사과정에서는 텍스트와 3D 장면을 바탕으로 사람의 움직임을 생성하는 **Diffusion 모델**을 연구하고 있습니다. **국제학술지 논문 총 3편** 중 2편을 공저자로 게재했고, 참조 동작의 스타일과 장면 상호작용을 함께 평가한 **StyleHSI**를 제1저자로 **IEEE Access에 게재 확정(Accepted)** 받았습니다.
 
 ## 주요 성과 | Key Achievements
 
@@ -22,7 +22,7 @@
 | AI 서비스 개발 | Tech Track Leader로 GEO Radar의 데이터 수집·LLM 분석, 대시보드, AWS 배포까지 **전 과정 직접 구축** |
 | AX Transformation | 그룹 **AI 직원 과제 약 120개 발굴에 기여**하고 8대 메가 프로세스 기반 성과관리 체계 구축 |
 | Vision AI | **산업용 비전검사 모델 개발 및 공장 적용**. YOLOv8 기반 객체 탐지와 세그멘테이션, 이상 탐지 모델 개발, 산업용 카메라·PLC 연동. Transformer 기반 DETR과 SAM 3 적용 검토 |
-| AI Research | **국제학술지 논문 3편** (공저자 게재 2편 · IEEE Access 제1저자 투고 1편). **StyleHSI**에서 3D 장면과의 상호작용을 유지하며 참조 동작의 스타일을 전이하는 Style Adapter 설계 (Diffusion 기반 Text-to-Motion Generation) |
+| AI Research | **국제학술지 논문 3편** (공저자 게재 2편 · IEEE Access 제1저자 게재 확정 1편). **StyleHSI**에서 3D 장면과의 상호작용을 유지하며 참조 동작의 스타일을 전이하는 Style Adapter 설계 (Diffusion 기반 Text-to-Motion Generation) |
 
 ## 핵심 기술 | Technical Skills
 
@@ -181,7 +181,7 @@
 ### 4-1. StyleHSI | Scene-Aware Text-to-Motion Generation
 
 **StyleHSI: Motion Style Transfer for Human-Scene Interaction Motion Generation**  
-제1저자 · **IEEE Access 투고**
+제1저자 · **IEEE Access 게재 확정(Accepted)**
 
 > 텍스트 지시에 맞춰 사람이 3D 장면과 상호작용하는 동작을 생성하면서, 참조 모션의 자세·속도·리듬을 전이하는 방법을 연구했습니다.
 
@@ -189,10 +189,10 @@
 - **모델 설계 및 학습** — 사전학습한 AffordMotion Diffusion 백본을 동결하고 각 Transformer 층에 Style Adapter를 설계했습니다. Motion-only Attention Mask와 prior-preservation loss를 적용해 스타일 추출기와 어댑터 등 **추가 모듈 7.85M 파라미터**를 학습했습니다.
 - **정량 평가** — HUMANISE·PerMo에서 측정한 스타일 인식 정확도는 참조 모션을 입력한 StyleHSI가 **62.1%**, 텍스트로 스타일을 지정한 비교 모델이 최고 **29.2%**로 나타났습니다. StyleHSI의 장면 접촉 점수는 **0.957**, 비충돌 점수는 **0.997**이었습니다.
 
-### 4-2. 국제학술지 논문 총 3편 | 게재 2편 · 투고 1편
+### 4-2. 국제학술지 논문 총 3편 | 게재 2편 · 게재 확정 1편
 
 | 학술지 | 저자 역할 | 상태 |
 | --- | --- | --- |
-| **IEEE Access** | 제1저자 · StyleHSI | 투고 |
+| **IEEE Access** | 제1저자 · StyleHSI | 게재 확정(Accepted) |
 | **Frontiers in Pharmacology** | 공저자 | 게재 |
 | **Applied Sciences** | 공저자 | 게재 |
